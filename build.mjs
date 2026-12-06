@@ -50,7 +50,7 @@ const qrSvg = bwipjs.toSVG({ bcid: 'qrcode', text: cfg.baseUrl, eclevel: 'M' });
 
 const cards = st.map((s, i) => {
   const svg = bwipjs.toSVG({ bcid: 'code128', text: words[i], height: 14, includetext: false });
-  return `<div class="card"><div class="bc">${svg}</div><div class="lbl">${words[i]}</div><div class="nr">Station ${i + 1} · Versteck: ${escapeHtml(s.hinweis).slice(0, 60)}…</div></div>`;
+  return `<div class="card"><div class="bc">${svg}</div><div class="lbl">${words[i]}</div><div class="nr">Station ${i + 1} · Versteck: ${escapeHtml(s._ort || s.hinweis.slice(0, 60) + "…")}</div></div>`;
 }).join('\n');
 
 await writeFile(new URL('./print/barcodes.html', import.meta.url), `<!doctype html>
