@@ -166,6 +166,12 @@
   #final h1{font-size:2.1rem;margin:0 0 12px}
   canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
   .small{font-size:.8rem;opacity:.6;margin-top:24px}
+  /* ---------- Neustart ---------- */
+  #restartBtn{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:80;display:none;
+    padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:.8rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.25)}
+  #restartBtn.show{display:block}
+  #restartBtn:active{transform:scale(.95)}
 </style>
 </head>
 <body>
@@ -303,6 +309,7 @@
   <p class="small">Frohe Weihnachten von deinem Wichtel 🎁</p>
 </section>
 <canvas id="confetti"></canvas>
+<button id="restartBtn" type="button">↺ Neu starten</button>
 
 <script src="data.js"></script>
 <script>
@@ -323,6 +330,7 @@
 
   function show(id) {
     document.querySelectorAll('.screen').forEach((el) => el.classList.toggle('active', el.id === id));
+    $('restartBtn').classList.toggle('show', id !== 'lock');
     window.scrollTo(0, 0);
   }
 
@@ -524,6 +532,12 @@
       if (t - t0 < 9000) requestAnimationFrame(frame); else x.clearRect(0, 0, W, Hh);
     })(t0);
   }
+
+  $('restartBtn').onclick = () => {
+    if (!confirm('Wirklich von vorne beginnen? Der Fortschritt geht verloren.')) return;
+    localStorage.removeItem(KEY);
+    location.replace(location.pathname);
+  };
 
   // ---------- Start: Fortschritt wiederherstellen ----------
   if (!H) { document.body.innerHTML = '<p style="padding:40px">data.js fehlt – bitte <code>node build.mjs</code> ausführen.</p>'; return; }
