@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1410">
+<title>🔒 Streng geheim</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<style>
+  :root{
+    --brass1:#f6d58a; --brass2:#c9962f; --brass3:#7a5614;
+    --ink:#1a1410; --paper:#fbf6ea;
+    --heaven:#4aa3df; --hell:#c4210e;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden}
+  h1,h2,.serif{font-family:Georgia,"Times New Roman",serif}
+  button{font:inherit;cursor:pointer;border:0}
+  .screen{display:none;min-height:100dvh;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:fadeIn .6s ease}
+  .screen.active{display:flex}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- Schloss ---------- */
+  #lock{background:radial-gradient(ellipse at 50% 35%,#3a3f47 0%,#15171a 70%);padding-top:max(46px,env(safe-area-inset-top));overflow:hidden}
+  .device{position:relative;width:min(88vw,350px);margin:0 auto;padding:14px 13px 18px;border-radius:40px 40px 46px 46px;
+    background:linear-gradient(160deg,#4a4f57 0%,#2d3137 40%,#1d2024 100%);
+    box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.5),0 0 0 6px #121315,0 0 0 7px #3a3e44}
+  .device.shake{animation:shake .45s}
+  /* Gummi-Ecken */
+  .device::before,.device::after{content:"";position:absolute;width:46px;height:46px;background:#111;z-index:-1;top:-8px}
+  .device::before{left:-8px;border-radius:24px 0 0 0}
+  .device::after{right:-8px;border-radius:0 24px 0 0}
+  /* Scanfenster oben */
+  .scanwin{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:44%;height:26px;border-radius:14px 14px 4px 4px;
+    background:linear-gradient(#111,#222);box-shadow:inset 0 2px 0 rgba(255,255,255,.1),0 0 0 3px #121315}
+  .scanwin::after{content:"";position:absolute;left:12%;right:12%;top:7px;height:7px;border-radius:4px;background:linear-gradient(90deg,#3a0000,#a00,#3a0000);opacity:.85}
+  .device.scanning .scanwin::after{background:#ff2a2a;box-shadow:0 0 12px #ff2a2a}
+  .laser{position:absolute;bottom:100%;left:50%;width:4px;height:0;margin-left:-2px;background:linear-gradient(transparent,#ff2a2a);box-shadow:0 0 10px #ff2a2a;opacity:0;pointer-events:none}
+  .laser::before{content:"";position:absolute;top:0;left:50%;width:220px;height:3px;margin-left:-110px;background:#ff2a2a;box-shadow:0 0 12px #ff2a2a;border-radius:2px}
+  .device.scanning .laser{height:46px;opacity:1;transition:height .15s}
+  /* Seitliche Scantasten */
+  .sidekey{position:absolute;top:30%;width:9px;height:64px;background:linear-gradient(90deg,#f5b800,#d18f00);border-radius:4px;box-shadow:0 0 0 2px #121315}
+  .sidekey.l{left:-15px}.sidekey.r{right:-15px}
+  .sidekey:active{transform:scaleX(.7)}
+  /* Display */
+  .bezel{background:#050607;border-radius:22px;padding:9px;box-shadow:inset 0 0 0 1px #2a2d31}
+  .display{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(170deg,#0c2a43 0%,#0a1724 55%,#05090e 100%);color:#e8f1f8;padding:0 14px 14px;font-family:Roboto,-apple-system,system-ui,sans-serif;transition:background .4s}
+  .display.granted{background:linear-gradient(170deg,#0f5a2e 0%,#0a2a17 60%,#05100a 100%)}
+  .display.denied{animation:deny .5s}
+  @keyframes deny{30%{background:#5a0f0f}}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:7px 2px 6px;opacity:.85}
+  .statusbar .ic{display:flex;gap:6px;align-items:center}
+  .batt{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;padding:1px}
+  .batt::after{content:"";position:absolute;right:-4px;top:2.5px;width:2px;height:4px;background:currentColor;border-radius:1px}
+  .batt i{display:block;height:100%;width:78%;background:#5fe08a;border-radius:1px}
+  .apphead{font-size:10px;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;opacity:.6;margin:8px 0 2px}
+  .apptitle{font:700 1.25rem Georgia,serif;margin:0;color:#fff}
+  .appsub{font-size:.78rem;opacity:.65;margin:4px 0 0;line-height:1.35}
+  .lockicon{width:46px;height:56px;margin:12px auto 6px;display:block}
+  .lockicon{overflow:visible}
+  .lockicon .sh{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+  .display.granted .lockicon .sh{transform:translateY(-9px)}
+  .pins{display:flex;gap:10px;justify-content:center;margin:4px 0 4px}
+  .pins span{width:44px;height:52px;border-radius:10px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);font:700 28px/48px ui-monospace,Menlo,monospace;color:#fff;transition:border-color .15s}
+  .pins span.on{border-color:#4fb3ff;background:rgba(79,179,255,.12)}
+  .display.granted .pins span{border-color:#5fe08a;color:#5fe08a}
+  .lmsg{min-height:1.3em;font-size:.82rem;margin:6px 0 8px;color:#9fc6e6}
+  .lmsg.err{color:#ff8a7a}
+  .lmsg.ok{color:#7dff9f;font-weight:700;letter-spacing:1px}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .keypad button{height:48px;border-radius:12px;background:rgba(255,255,255,.09);color:#fff;font:500 1.35rem Roboto,system-ui,sans-serif;transition:background .1s}
+  .keypad button:active{background:rgba(79,179,255,.45)}
+  .keypad .k-ok{background:#1f7ae0}
+  .keypad .k-del{font-size:1.1rem}
+  /* Unterteil */
+  .chin{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 0}
+  .chin .hw{width:34px;height:8px;border-radius:4px;background:#15171a;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+  .chin .brand{font:700 10px/1 system-ui,sans-serif;letter-spacing:3px;color:#8b9098}
+  .grille{display:flex;gap:4px;justify-content:center;margin-top:10px}
+  .grille i{width:5px;height:5px;border-radius:50%;background:#101113}
+  .lockhint{margin-top:22px;font-size:.85rem;opacity:.55;max-width:320px}
+  .btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;font-size:1.05rem;letter-spacing:.3px;transition:transform .1s}
+  .btn:active{transform:scale(.96)}
+  .msg{min-height:1.4em;margin-top:14px;font-size:.95rem}
+  .msg.err{color:#ff8a7a}
+  .shake{animation:shake .45s}
+  @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+
+  /* ---------- Himmel / Hölle ---------- */
+  #choice{padding:0;justify-content:stretch;position:relative}
+  .half{position:relative;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;overflow:hidden;cursor:pointer;transition:filter .2s}
+  .half:active{filter:brightness(1.1)}
+  .half h2{margin:8px 0 6px;font-size:2rem;position:relative;z-index:2}
+  .half p{margin:0 auto;max-width:330px;position:relative;z-index:2;font-size:1rem;line-height:1.4}
+  .half .pick{margin-top:14px;position:relative;z-index:2}
+  .heaven{background:linear-gradient(#8fd0ff 0%,#d6efff 70%,#fff 100%);color:#123a5c}
+  .heaven h2{color:#0e5a96;text-shadow:0 0 18px #fff}
+  .heaven .pick{background:#fff;color:#0e5a96;box-shadow:0 6px 18px rgba(14,90,150,.25)}
+  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;filter:blur(1px);animation:drift linear infinite}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud::before{width:55%;height:160%;left:15%;top:-70%}
+  .cloud::after{width:40%;height:130%;right:12%;top:-45%}
+  @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+  .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,.35) 0 6deg,transparent 6deg 18deg);animation:spin 60s linear infinite;z-index:0}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hell{background:linear-gradient(#1a0000 0%,#4a0500 50%,#a51a00 100%);color:#ffe2cf}
+  .hell h2{color:#ff5a1f;text-shadow:0 0 18px #ff3000,0 0 4px #000}
+  .hell .pick{background:linear-gradient(#ff6a1f,#c4210e);color:#fff;box-shadow:0 6px 22px rgba(255,80,0,.45)}
+  .flames{position:absolute;left:0;right:0;bottom:-6px;height:90px;z-index:1;pointer-events:none}
+  .flames svg{width:100%;height:100%}
+  .flame{transform-origin:bottom;animation:flicker 1.2s ease-in-out infinite alternate}
+  @keyframes flicker{0%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.15) skewX(-3deg)}100%{transform:scaleY(.9) skewX(3deg)}}
+  .divider{height:6px;width:100%;background:linear-gradient(90deg,#fff,#ffcf6b,#ff4d00);box-shadow:0 0 18px #ff9b3d;z-index:3}
+  .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:var(--ink);color:var(--brass1);font:700 1rem Georgia,serif;width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;border:3px solid var(--brass2);box-shadow:0 0 0 4px rgba(0,0,0,.3)}
+  .icon{position:relative;z-index:2;height:86px}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal.active{display:flex;animation:fadeIn .3s}
+  .modal .box{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px 22px;max-width:360px;text-align:center}
+  .modal h3{margin:0 0 10px;font-family:Georgia,serif;font-size:1.4rem}
+  .modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .btn-blue{background:#0e5a96;color:#fff}
+  .btn-ghost{background:transparent;color:inherit;border:2px solid currentColor;opacity:.75}
+
+  /* ---------- Himmel-Ergebnis ---------- */
+  #heavenDone{background:linear-gradient(#8fd0ff,#fff);color:#123a5c}
+  .card{background:rgba(255,255,255,.92);color:#1a1410;border-radius:18px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.25);line-height:1.5;font-size:1.08rem;white-space:pre-wrap}
+
+  /* ---------- Schnitzeljagd ---------- */
+  #hunt{background:radial-gradient(ellipse at 50% 110%,#a51a00 0%,#3a0400 45%,#120000 100%);justify-content:flex-start;padding-top:max(36px,env(safe-area-inset-top))}
+  #hunt h1{color:#ff7a3d;margin:0 0 6px;font-size:1.7rem;text-shadow:0 0 14px #ff3000}
+  .progress{display:flex;gap:8px;justify-content:center;margin:8px 0 22px}
+  .progress i{width:30px;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+  .progress i.done{background:#ff7a3d;box-shadow:0 0 8px #ff7a3d}
+  .progress i.now{background:#ffd3a8;animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.4}}
+  .scroll{background:linear-gradient(#f5e6c4,#e9d3a1);color:#3a1d05;border-radius:6px;padding:22px 20px;max-width:420px;width:100%;font-family:Georgia,serif;font-size:1.15rem;line-height:1.5;
+    box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 30px rgba(120,60,0,.25);position:relative;white-space:pre-wrap;text-align:left}
+  .scroll .lbl{display:block;font:700 .75rem system-ui;letter-spacing:2px;text-transform:uppercase;color:#a0461a;margin-bottom:8px}
+  .answer{max-width:420px;width:100%;margin-top:22px}
+  .answer p{margin:0 0 10px;opacity:.8;font-size:.92rem}
+  .answer .row{display:flex;gap:8px}
+  .answer input{flex:1;min-width:0;padding:14px 16px;border-radius:12px;border:2px solid #6b1a08;background:#200300;color:#fff;font:600 1.1rem ui-monospace,Menlo,monospace;letter-spacing:2px;text-transform:uppercase}
+  .answer input:focus{outline:none;border-color:#ff7a3d}
+  .btn-fire{background:linear-gradient(#ff6a1f,#c4210e);color:#fff;border-radius:12px;padding:14px 18px}
+  .btn-scan{width:100%;margin-top:12px;background:#2c0600;color:#ffd3a8;border:2px dashed #ff7a3d;border-radius:12px;padding:14px}
+  .embers{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .embers b{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px #ff6a00;animation:rise linear infinite}
+  @keyframes rise{to{transform:translate(var(--dx),-110vh);opacity:0}}
+  #hunt > *:not(.embers){position:relative;z-index:1}
+
+  /* ---------- Scanner ---------- */
+  #scanner{position:fixed;inset:0;background:#000;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center}
+  #scanner.active{display:flex}
+  #scanner video{width:100%;max-height:75dvh;object-fit:cover}
+  #scanner .frame{position:absolute;left:8%;right:8%;top:40%;height:20%;border:3px solid #ff7a3d;border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+  #scanner .bar{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:0;right:0;text-align:center}
+  #scanner .info{position:absolute;top:max(24px,env(safe-area-inset-top));left:20px;right:20px;text-align:center;color:#fff}
+
+  /* ---------- Finale ---------- */
+  #final{background:radial-gradient(circle at 50% 30%,#ffe9a8 0%,#f6b93b 35%,#7a3a00 100%);color:#2a1300}
+  #final h1{font-size:2.1rem;margin:0 0 12px}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+  .small{font-size:.8rem;opacity:.6;margin-top:24px}
+</style>
+</head>
+<body>
+
+<!-- 1) Zahlenschloss -->
+<section id="lock" class="screen">
+  <div class="device" id="device">
+    <div class="scanwin"></div><div class="laser"></div>
+    <button class="sidekey l" type="button" aria-label="Scan"></button>
+    <button class="sidekey r" type="button" aria-label="Scan"></button>
+    <div class="bezel">
+      <div class="display" id="display">
+        <div class="statusbar"><span id="clock">12:00</span>
+          <span class="ic">
+            <svg width="14" height="11" viewBox="0 0 14 11" fill="currentColor"><path d="M7 11 0 3.2a10 10 0 0 1 14 0z" opacity=".95"/></svg>
+            <svg width="13" height="11" viewBox="0 0 13 11" fill="currentColor"><rect x="0" y="8" width="2.4" height="3"/><rect x="3.5" y="5.5" width="2.4" height="5.5"/><rect x="7" y="3" width="2.4" height="8"/><rect x="10.5" y="0" width="2.4" height="11"/></svg>
+            <span class="batt"><i></i></span>
+          </span>
+        </div>
+        <div class="apphead">SecureLock · Wichtel-Edition</div>
+        <h1 class="apptitle">Streng geheim</h1>
+        <p class="appsub">Nicht jeder findet diesen Sticker.<br>Aber nur wer den Code kennt, kommt weiter.</p>
+        <svg class="lockicon" viewBox="0 0 46 56" aria-hidden="true">
+          <path class="sh" d="M12 26 V17 a11 11 0 0 1 22 0 V26" fill="none" stroke="#cfd8e0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="5" y="24" width="36" height="30" rx="6" fill="#f5b800"/>
+          <circle cx="23" cy="36" r="4" fill="#3a2a00"/><rect x="21.3" y="37" width="3.4" height="9" rx="1.5" fill="#3a2a00"/>
+        </svg>
+        <div class="pins" id="pins"><span></span><span></span><span></span><span></span></div>
+        <div class="lmsg" id="lockMsg">PIN eingeben</div>
+        <div class="keypad" id="keypad">
+          <button>1</button><button>2</button><button>3</button>
+          <button>4</button><button>5</button><button>6</button>
+          <button>7</button><button>8</button><button>9</button>
+          <button class="k-del" data-k="del" aria-label="Löschen">⌫</button><button>0</button><button class="k-ok" data-k="ok" aria-label="OK">✓</button>
+        </div>
+      </div>
+    </div>
+    <div class="chin"><span class="hw"></span><span class="brand">WICHTEL·SCAN</span><span class="hw"></span></div>
+    <div class="grille"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- 2) Himmel oder Hölle -->
+<section id="choice" class="screen">
+  <div class="half heaven" id="pickHeaven" role="button" tabindex="0">
+    <div class="rays"></div>
+    <div class="cloud" style="width:120px;height:34px;top:18%;animation-duration:38s;animation-delay:-10s"></div>
+    <div class="cloud" style="width:90px;height:26px;top:62%;animation-duration:30s;animation-delay:-22s"></div>
+    <div class="cloud" style="width:150px;height:40px;top:40%;animation-duration:46s;animation-delay:-3s;opacity:.7"></div>
+    <svg class="icon" viewBox="0 0 160 100" aria-hidden="true">
+      <ellipse cx="80" cy="12" rx="22" ry="6" fill="none" stroke="#ffd24a" stroke-width="4"/>
+      <path d="M62 52 C40 30 12 34 4 50 C18 48 22 58 14 66 C30 60 34 72 28 80 C44 72 56 70 64 62Z" fill="#fff" stroke="#9cc8ea" stroke-width="2"/>
+      <path d="M98 52 C120 30 148 34 156 50 C142 48 138 58 146 66 C130 60 126 72 132 80 C116 72 104 70 96 62Z" fill="#fff" stroke="#9cc8ea" stroke-width="2"/>
+      <rect x="74" y="22" width="12" height="16" rx="2" fill="#5b3a12"/>
+      <path d="M72 38 h16 l6 14 v42 a4 4 0 0 1 -4 4 h-20 a4 4 0 0 1 -4 -4 v-42z" fill="#7a4a14"/>
+      <rect x="68" y="58" width="24" height="20" rx="2" fill="#f4e3b5"/>
+      <text x="80" y="71" font-size="7" text-anchor="middle" font-family="Georgia" fill="#7a4a14" font-weight="700">0,0%</text>
+    </svg>
+    <h2>Himmel</h2>
+    <p>Trink <b>jetzt sofort</b> das alkoholfreie Bier – bis zum letzten Tropfen – und du bekommst dein Geschenk ohne Umwege.</p>
+    <button class="btn pick">Der bequeme Weg 😇</button>
+  </div>
+  <div class="divider"></div>
+  <div class="vs">oder</div>
+  <div class="half hell" id="pickHell" role="button" tabindex="0">
+    <svg class="icon" viewBox="0 0 160 100" aria-hidden="true">
+      <path d="M50 44 C40 20 46 8 58 2 C54 16 58 28 66 36Z" fill="#e01b00"/>
+      <path d="M110 44 C120 20 114 8 102 2 C106 16 102 28 94 36Z" fill="#e01b00"/>
+      <circle cx="80" cy="62" r="34" fill="#c4210e"/>
+      <path d="M62 56 l12 5 M98 56 l-12 5" stroke="#1a0000" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="68" cy="64" r="3.5" fill="#ffd24a"/><circle cx="92" cy="64" r="3.5" fill="#ffd24a"/>
+      <path d="M64 78 Q80 90 96 78" stroke="#1a0000" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M72 80 l3 5 l3 -4 M84 81 l3 4 l3 -5" fill="#fff"/>
+      <path d="M140 96 V30 M130 30 Q130 42 140 42 Q150 42 150 30 M140 30 V22" stroke="#ffb347" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h2>Hölle</h2>
+    <p>Lass das Bier stehen. Dich erwartet eine <b>Schnitzeljagd</b> quer durch die Firma. Schweiß. Tränen. Barcodes.</p>
+    <button class="btn pick">Der steinige Weg 😈</button>
+    <div class="flames"><svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#ff3d00"><path class="flame" d="M0 90 Q20 30 40 90Z"/><path class="flame" style="animation-delay:-.4s" d="M30 90 Q60 10 90 90Z"/><path class="flame" style="animation-delay:-.8s" d="M80 90 Q100 40 120 90Z"/><path class="flame" style="animation-delay:-.2s" d="M110 90 Q145 5 180 90Z"/><path class="flame" style="animation-delay:-.6s" d="M170 90 Q190 35 210 90Z"/><path class="flame" style="animation-delay:-1s" d="M200 90 Q235 0 270 90Z"/><path class="flame" style="animation-delay:-.3s" d="M260 90 Q280 40 300 90Z"/><path class="flame" style="animation-delay:-.7s" d="M290 90 Q325 12 360 90Z"/><path class="flame" style="animation-delay:-.5s" d="M350 90 Q375 35 400 90Z"/></g>
+      <g fill="#ffb300" opacity=".9"><path class="flame" style="animation-delay:-.3s" d="M20 90 Q35 50 50 90Z"/><path class="flame" style="animation-delay:-.9s" d="M120 90 Q140 40 160 90Z"/><path class="flame" style="animation-delay:-.1s" d="M220 90 Q240 35 260 90Z"/><path class="flame" style="animation-delay:-.6s" d="M310 90 Q330 45 350 90Z"/></g>
+    </svg></div>
+  </div>
+</section>
+
+<!-- Himmel-Bestätigung -->
+<div class="modal" id="heavenModal">
+  <div class="box">
+    <h3>Wirklich? 😇</h3>
+    <p>Du schwörst feierlich, das <b>alkoholfreie</b> Bier <b>jetzt</b> komplett auszutrinken – vor Zeugen und ohne Gesicht zu verziehen?</p>
+    <div class="row">
+      <button class="btn btn-blue" id="heavenYes">Ja, ich trinke 🍺</button>
+      <button class="btn btn-ghost" id="heavenNo">Lieber nicht …</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3a) Himmel-Ergebnis -->
+<section id="heavenDone" class="screen">
+  <h1 class="serif" style="font-size:2rem;margin:0 0 6px">Halleluja! 😇</h1>
+  <p style="margin:0 0 20px;opacity:.75">Die Engel singen. Dein Gaumen weint.</p>
+  <div class="card" id="heavenText"></div>
+  <p class="small">Prost & frohe Weihnachten 🎄</p>
+</section>
+
+<!-- 3b) Schnitzeljagd -->
+<section id="hunt" class="screen">
+  <div class="embers" id="embers"></div>
+  <h1 class="serif">Willkommen in der Hölle 😈</h1>
+  <div class="progress" id="progress"></div>
+  <div class="scroll"><span class="lbl" id="hintLbl">Hinweis 1</span><span id="hintText"></span></div>
+  <form class="answer" id="answerForm" autocomplete="off">
+    <p>Dort klebt ein Barcode. Scanne ihn – oder tipp das Codewort ab.</p>
+    <div class="row">
+      <input id="answerInput" placeholder="Codewort" autocapitalize="characters" spellcheck="false">
+      <button class="btn-fire" type="submit">➜</button>
+    </div>
+    <button class="btn-scan" type="button" id="scanBtn">📷 Barcode scannen</button>
+    <div class="msg" id="huntMsg"></div>
+  </form>
+</section>
+
+<!-- Scanner -->
+<div id="scanner">
+  <div class="info">Halte den Barcode in den Rahmen</div>
+  <video id="video" playsinline muted></video>
+  <div class="frame"></div>
+  <div class="bar"><button class="btn btn-ghost" style="color:#fff" id="scanClose">Abbrechen</button></div>
+</div>
+
+<!-- 4) Finale -->
+<section id="final" class="screen">
+  <h1 class="serif">Du hast es geschafft! 🏆</h1>
+  <div class="card" id="finalText"></div>
+  <p class="small">Frohe Weihnachten von deinem Wichtel 🎁</p>
+</section>
+<canvas id="confetti"></canvas>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const H = window.HUNT;
+  const KEY = 'wichtel-hunt-v1';
+
+  // ---------- Zustand ----------
+  if (new URLSearchParams(location.search).has('reset')) {
+    localStorage.removeItem(KEY);
+    history.replaceState(null, '', location.pathname);
+  }
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
+  const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach((el) => el.classList.toggle('active', el.id === id));
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Krypto (muss zu build.mjs passen) ----------
+  const normalize = (s) => String(s).trim().toUpperCase().replace(/\s+/g, '');
+  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function decrypt(code, box) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalize(code)), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(box.s), iterations: H.iter, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    try {
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.i) }, key, unb64(box.c));
+      return JSON.parse(new TextDecoder().decode(pt));
+    } catch { return null; }
+  }
+  function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+  // ---------- 1) Schloss (Handheld mit PIN-Pad) ----------
+  let pin = '';
+  const pinEls = [...document.querySelectorAll('#pins span')];
+  const tick = () => { const d = new Date(); $('clock').textContent = d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }); };
+  tick(); setInterval(tick, 15000);
+  function renderPins() { pinEls.forEach((el, i) => { el.textContent = pin[i] ? '•' : ''; el.classList.toggle('on', i === pin.length); }); }
+  function setMsg(t, cls = '') { $('lockMsg').className = 'lmsg ' + cls; $('lockMsg').textContent = t; }
+  renderPins();
+
+  const wrongLock = ['Zugriff verweigert.', 'Falsch. Das Gerät lacht dich aus.', 'Immer noch falsch 🙃', 'Tipp: Vielleicht hat dein Wichtel irgendwo einen Hinweis versteckt …'];
+  let lockTries = 0, busy = false, unlockedNow = false;
+  function press(k) {
+    if (busy || unlockedNow) return;
+    if (navigator.vibrate) navigator.vibrate(8);
+    if (k === 'del') { pin = pin.slice(0, -1); setMsg('PIN eingeben'); }
+    else if (k === 'ok') { if (pin.length === 4) checkPin(); else setMsg('Der PIN hat 4 Stellen', 'err'); }
+    else if (pin.length < 4) { pin += k; setMsg('PIN eingeben'); if (pin.length === 4) setTimeout(checkPin, 180); }
+    renderPins();
+  }
+  async function checkPin() {
+    if (busy) return;
+    busy = true; setMsg('Prüfe …');
+    const res = await decrypt(pin, H.lock);
+    busy = false;
+    if (!res) {
+      setMsg(wrongLock[Math.min(lockTries++, wrongLock.length - 1)], 'err');
+      shake($('device'));
+      const disp = $('display'); disp.classList.remove('denied'); void disp.offsetWidth; disp.classList.add('denied');
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+      pin = ''; renderPins();
+      return;
+    }
+    unlockedNow = true;
+    $('display').classList.add('granted');
+    pinEls.forEach((el, i) => { el.textContent = pin[i]; el.classList.remove('on'); });
+    setMsg('✔ ZUGRIFF GEWÄHRT', 'ok');
+    if (navigator.vibrate) navigator.vibrate(150);
+    S.unlocked = true; S.himmel = res.himmel; S.hints = [res.hint]; S.step = 0;
+    save();
+    setTimeout(() => show('choice'), 1400);
+  }
+  $('keypad').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    press(b.dataset.k || b.textContent.trim());
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!$('lock').classList.contains('active')) return;
+    if (/^[0-9]$/.test(e.key)) press(e.key);
+    else if (e.key === 'Backspace') press('del');
+    else if (e.key === 'Enter') press('ok');
+  });
+  // Seitliche Scantasten: Laser-Effekt
+  document.querySelectorAll('.sidekey').forEach((b) => b.addEventListener('click', () => {
+    const d = $('device'); d.classList.add('scanning');
+    if (navigator.vibrate) navigator.vibrate(30);
+    if (!unlockedNow) setMsg('Nichts zu scannen – erst den PIN eingeben 😉');
+    setTimeout(() => d.classList.remove('scanning'), 600);
+  }));
+
+  // ---------- 2) Himmel oder Hölle ----------
+  $('pickHeaven').onclick = () => $('heavenModal').classList.add('active');
+  $('heavenNo').onclick = () => $('heavenModal').classList.remove('active');
+  $('heavenYes').onclick = () => {
+    $('heavenModal').classList.remove('active');
+    S.path = 'himmel'; save(); renderHeaven();
+  };
+  $('pickHell').onclick = () => { S.path = 'hoelle'; save(); renderHunt(); };
+
+  function renderHeaven() { $('heavenText').textContent = S.himmel; show('heavenDone'); confetti(['#ffffff', '#ffd24a', '#8fd0ff']); }
+
+  // ---------- 3) Schnitzeljagd ----------
+  function renderHunt() {
+    const p = $('progress'); p.innerHTML = '';
+    for (let i = 0; i < H.total; i++) {
+      const b = document.createElement('i');
+      if (i < S.step) b.className = 'done'; else if (i === S.step) b.className = 'now';
+      p.appendChild(b);
+    }
+    $('hintLbl').textContent = `Hinweis ${S.step + 1} von ${H.total}`;
+    $('hintText').textContent = S.hints[S.step];
+    $('answerInput').value = '';
+    $('huntMsg').textContent = '';
+    show('hunt');
+  }
+
+  const wrongHunt = ['Falsch! Der Teufel lacht. 😈', 'Nope. Weiter schwitzen.', 'Das war nix. Richtiger Barcode?'];
+  let huntBusy = false;
+  async function tryCode(raw) {
+    if (huntBusy || !normalize(raw)) return;
+    huntBusy = true;
+    $('huntMsg').className = 'msg';
+    $('huntMsg').textContent = 'Prüfe …';
+    const res = await decrypt(raw, H.stages[S.step]);
+    huntBusy = false;
+    if (!res) {
+      $('huntMsg').className = 'msg err';
+      $('huntMsg').textContent = wrongHunt[Math.floor(Math.random() * wrongHunt.length)];
+      shake($('answerForm'));
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+      return;
+    }
+    if (navigator.vibrate) navigator.vibrate(120);
+    S.step++;
+    if (res.final !== undefined) { S.final = res.final; save(); renderFinal(); }
+    else { S.hints[S.step] = res.hint; save(); renderHunt(); }
+  }
+  $('answerForm').onsubmit = (e) => { e.preventDefault(); tryCode($('answerInput').value); };
+
+  // Glut-Partikel
+  for (let i = 0; i < 26; i++) {
+    const b = document.createElement('b');
+    b.style.left = Math.random() * 100 + '%';
+    b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+    b.style.animationDuration = 5 + Math.random() * 7 + 's';
+    b.style.animationDelay = -Math.random() * 10 + 's';
+    $('embers').appendChild(b);
+  }
+
+  // ---------- Barcode-Scanner (ZXing, lädt erst bei Bedarf) ----------
+  let reader = null;
+  function loadZXing() {
+    if (window.ZXing) return Promise.resolve();
+    return new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
+      s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+  async function startScan() {
+    try {
+      $('scanBtn').textContent = '⏳ Kamera wird gestartet …';
+      await loadZXing();
+      const hints = new Map();
+      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39, ZXing.BarcodeFormat.QR_CODE]);
+      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      reader = new ZXing.BrowserMultiFormatReader(hints, 250);
+      $('scanner').classList.add('active');
+      await reader.decodeFromConstraints({ video: { facingMode: 'environment' } }, $('video'), (result) => {
+        if (!result) return;
+        const text = result.getText();
+        stopScan();
+        $('answerInput').value = text;
+        tryCode(text);
+      });
+    } catch (err) {
+      stopScan();
+      $('huntMsg').className = 'msg err';
+      $('huntMsg').textContent = 'Kamera geht nicht 😕 – tipp das Codewort unter dem Barcode einfach ab.';
+    } finally {
+      $('scanBtn').textContent = '📷 Barcode scannen';
+    }
+  }
+  function stopScan() {
+    $('scanner').classList.remove('active');
+    if (reader) { try { reader.reset(); } catch {} reader = null; }
+  }
+  $('scanBtn').onclick = startScan;
+  $('scanClose').onclick = stopScan;
+
+  // ---------- 4) Finale ----------
+  function renderFinal() { $('finalText').textContent = S.final; show('final'); confetti(); }
+
+  function confetti(colors = ['#ff5a1f', '#ffd24a', '#4aa3df', '#ffffff', '#c4210e', '#6bd66b']) {
+    const c = $('confetti'), x = c.getContext('2d');
+    const W = c.width = innerWidth * devicePixelRatio, Hh = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px';
+    const P = Array.from({ length: 160 }, () => ({
+      x: Math.random() * W, y: -Math.random() * Hh, w: 6 + Math.random() * 8, h: 4 + Math.random() * 6,
+      vy: 2 + Math.random() * 4, vx: Math.random() * 2 - 1, r: Math.random() * 6, vr: Math.random() * .2 - .1,
+      col: colors[Math.floor(Math.random() * colors.length)]
+    }));
+    const t0 = performance.now();
+    (function frame(t) {
+      x.clearRect(0, 0, W, Hh);
+      P.forEach((p) => {
+        p.x += p.vx * devicePixelRatio; p.y += p.vy * devicePixelRatio; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.col;
+        x.fillRect(-p.w / 2 * devicePixelRatio, -p.h / 2 * devicePixelRatio, p.w * devicePixelRatio, p.h * devicePixelRatio); x.restore();
+        if (p.y > Hh && t - t0 < 4000) p.y = -20;
+      });
+      if (t - t0 < 9000) requestAnimationFrame(frame); else x.clearRect(0, 0, W, Hh);
+    })(t0);
+  }
+
+  // ---------- Start: Fortschritt wiederherstellen ----------
+  if (!H) { document.body.innerHTML = '<p style="padding:40px">data.js fehlt – bitte <code>node build.mjs</code> ausführen.</p>'; return; }
+  if (S.final) renderFinal();
+  else if (S.path === 'himmel') renderHeaven();
+  else if (S.path === 'hoelle' && S.hints) renderHunt();
+  else if (S.unlocked) show('choice');
+  else show('lock');
+})();
+</script>
+</body>
+</html>
