@@ -49,7 +49,7 @@ await writeFile(new URL('./print/qr-bier.png', import.meta.url), qrPng);
 const qrSvg = bwipjs.toSVG({ bcid: 'qrcode', text: cfg.baseUrl, eclevel: 'M' });
 
 const cards = st.map((s, i) => {
-  const svg = bwipjs.toSVG({ bcid: 'code128', text: words[i], height: 14, includetext: false });
+  const svg = bwipjs.toSVG({ bcid: 'qrcode', text: `${cfg.baseUrl}#c=${words[i]}`, eclevel: 'M' });
   return `<div class="card"><div class="bc">${svg}</div><div class="lbl">${words[i]}</div><div class="nr">Station ${i + 1} · Versteck: ${escapeHtml(s._ort || s.hinweis.slice(0, 60) + "…")}</div></div>`;
 }).join('\n');
 
@@ -62,7 +62,7 @@ await writeFile(new URL('./print/barcodes.html', import.meta.url), `<!doctype ht
  .qrbig{width:40mm;height:40mm}
  .grid{display:flex;flex-wrap:wrap;gap:8mm}
  .card{border:1px dashed #aaa;padding:5mm;width:75mm;text-align:center;break-inside:avoid}
- .bc svg{width:100%;height:22mm}
+ .card{width:55mm} .bc svg{width:35mm;height:35mm}
  .lbl{font:bold 9pt monospace;letter-spacing:2px;margin-top:1mm}
  .nr{font-size:7pt;color:#888;margin-top:2mm}
  .hint{font-size:9pt;color:#555}
@@ -71,8 +71,8 @@ await writeFile(new URL('./print/barcodes.html', import.meta.url), `<!doctype ht
 <h1>QR-Sticker für die Bierflasche</h1>
 <p class="hint">URL: ${escapeHtml(cfg.baseUrl)} – je nach Sticker-Größe eine Variante ausschneiden. Unter 2 cm wird das Scannen unzuverlässig.</p>
 <div class="qr" style="width:20mm;height:20mm">${qrSvg}</div><div class="qr">${qrSvg}</div><div class="qr qrbig">${qrSvg}</div>
-<h2>Barcodes für die Stationen</h2>
-<p class="hint">Die graue Zeile „Station … · Versteck“ vor dem Aufkleben abschneiden! Das Codewort darunter darf bleiben (falls die Kamera streikt, kann er es abtippen).</p>
+<h2>QR-Codes für die Stationen</h2>
+<p class="hint">Die graue Zeile „Station … · Versteck“ vor dem Aufkleben abschneiden! Das Codewort darunter darf bleiben (falls die Kamera streikt, kann er es abtippen). Mindestgröße ca. 2,5 cm.</p>
 <div class="grid">${cards}</div>
 </html>`);
 

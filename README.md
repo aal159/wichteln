@@ -9,7 +9,7 @@ Codewörter: nur A–Z, 0–9, `-`, `.` (Groß-/Kleinschreibung egal).
 npm install      # einmalig
 node build.mjs
 ```
-Erzeugt `data.js` (verschlüsselt) und `print/` (QR-Sticker + Barcodes).
+Erzeugt `data.js` (verschlüsselt) und `print/` (QR-Sticker + QR-Codes).
 
 ## 3. Auf GitHub Pages veröffentlichen
 1. Auf github.com ein **öffentliches** Repo `wichteln` anlegen.
@@ -25,7 +25,7 @@ Erzeugt `data.js` (verschlüsselt) und `print/` (QR-Sticker + Barcodes).
 5. Diese URL als `baseUrl` in `config.source.json` eintragen, `node build.mjs` erneut, und `data.js` nochmal pushen.
 
 ## 4. Drucken
-`print/barcodes.html` im Browser öffnen → drucken. QR auf die Flasche, Barcodes an die Verstecke
+`print/barcodes.html` im Browser öffnen → drucken. QR auf die Flasche, QR-Codes an die Verstecke
 (die graue „Versteck“-Zeile vorher abschneiden).
 
 ## Testen / Zurücksetzen

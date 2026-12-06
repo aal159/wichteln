@@ -248,7 +248,7 @@
       <path d="M140 96 V30 M130 30 Q130 42 140 42 Q150 42 150 30 M140 30 V22" stroke="#ffb347" stroke-width="4" fill="none" stroke-linecap="round"/>
     </svg>
     <h2>Hölle</h2>
-    <p>Lass das Bier stehen. Dich erwartet eine <b>Schnitzeljagd</b> quer durch die Firma. Schweiß. Tränen. Barcodes.</p>
+    <p>Lass das Bier stehen. Dich erwartet eine <b>Schnitzeljagd</b> quer durch die Firma. Schweiß. Tränen. QR-Codes.</p>
     <button class="btn pick">Der steinige Weg 😈</button>
     <div class="flames"><svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
       <g fill="#ff3d00"><path class="flame" d="M0 90 Q20 30 40 90Z"/><path class="flame" style="animation-delay:-.4s" d="M30 90 Q60 10 90 90Z"/><path class="flame" style="animation-delay:-.8s" d="M80 90 Q100 40 120 90Z"/><path class="flame" style="animation-delay:-.2s" d="M110 90 Q145 5 180 90Z"/><path class="flame" style="animation-delay:-.6s" d="M170 90 Q190 35 210 90Z"/><path class="flame" style="animation-delay:-1s" d="M200 90 Q235 0 270 90Z"/><path class="flame" style="animation-delay:-.3s" d="M260 90 Q280 40 300 90Z"/><path class="flame" style="animation-delay:-.7s" d="M290 90 Q325 12 360 90Z"/><path class="flame" style="animation-delay:-.5s" d="M350 90 Q375 35 400 90Z"/></g>
@@ -284,19 +284,19 @@
   <div class="progress" id="progress"></div>
   <div class="scroll"><span class="lbl" id="hintLbl">Hinweis 1</span><span id="hintText"></span></div>
   <form class="answer" id="answerForm" autocomplete="off">
-    <p>Dort klebt ein Barcode. Scanne ihn – oder tipp das Codewort ab.</p>
+    <p>Dort klebt ein QR-Code. Scanne ihn mit der Handykamera oder hier – oder tipp das Codewort ab.</p>
     <div class="row">
       <input id="answerInput" placeholder="Codewort" autocapitalize="characters" spellcheck="false">
       <button class="btn-fire" type="submit">➜</button>
     </div>
-    <button class="btn-scan" type="button" id="scanBtn">📷 Barcode scannen</button>
+    <button class="btn-scan" type="button" id="scanBtn">📷 QR-Code scannen</button>
     <div class="msg" id="huntMsg"></div>
   </form>
 </section>
 
 <!-- Scanner -->
 <div id="scanner">
-  <div class="info">Halte den Barcode in den Rahmen</div>
+  <div class="info">Halte den QR-Code in den Rahmen</div>
   <video id="video" playsinline muted></video>
   <div class="frame"></div>
   <div class="bar"><button class="btn btn-ghost" style="color:#fff" id="scanClose">Abbrechen</button></div>
@@ -433,9 +433,15 @@
     show('hunt');
   }
 
-  const wrongHunt = ['Falsch! Der Teufel lacht. 😈', 'Nope. Weiter schwitzen.', 'Das war nix. Richtiger Barcode?'];
+  const wrongHunt = ['Falsch! Der Teufel lacht. 😈', 'Nope. Weiter schwitzen.', 'Das war nix. Richtiger QR-Code?'];
   let huntBusy = false;
+  // QR-Codes enthalten einen Link …/#c=CODEWORT – daraus das Codewort holen
+  function extractCode(raw) {
+    const m = String(raw).match(/[#?&]c=([^&#\s]+)/);
+    return m ? decodeURIComponent(m[1]) : raw;
+  }
   async function tryCode(raw) {
+    raw = extractCode(raw);
     if (huntBusy || !normalize(raw)) return;
     huntBusy = true;
     $('huntMsg').className = 'msg';
@@ -466,7 +472,7 @@
     $('embers').appendChild(b);
   }
 
-  // ---------- Barcode-Scanner (ZXing, lädt erst bei Bedarf) ----------
+  // ---------- QR-Scanner (ZXing, lädt erst bei Bedarf) ----------
   let reader = null;
   function loadZXing() {
     if (window.ZXing) return Promise.resolve();
@@ -482,7 +488,7 @@
       $('scanBtn').textContent = '⏳ Kamera wird gestartet …';
       await loadZXing();
       const hints = new Map();
-      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39, ZXing.BarcodeFormat.QR_CODE]);
+      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.QR_CODE, ZXing.BarcodeFormat.CODE_128]);
       hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
       reader = new ZXing.BrowserMultiFormatReader(hints, 250);
       $('scanner').classList.add('active');
@@ -490,15 +496,15 @@
         if (!result) return;
         const text = result.getText();
         stopScan();
-        $('answerInput').value = text;
+        $('answerInput').value = extractCode(text);
         tryCode(text);
       });
     } catch (err) {
       stopScan();
       $('huntMsg').className = 'msg err';
-      $('huntMsg').textContent = 'Kamera geht nicht 😕 – tipp das Codewort unter dem Barcode einfach ab.';
+      $('huntMsg').textContent = 'Kamera geht nicht 😕 – scanne mit der normalen Handykamera oder tipp das Codewort unter dem QR-Code ab.';
     } finally {
-      $('scanBtn').textContent = '📷 Barcode scannen';
+      $('scanBtn').textContent = '📷 QR-Code scannen';
     }
   }
   function stopScan() {
@@ -541,9 +547,20 @@
 
   // ---------- Start: Fortschritt wiederherstellen ----------
   if (!H) { document.body.innerHTML = '<p style="padding:40px">data.js fehlt – bitte <code>node build.mjs</code> ausführen.</p>'; return; }
+  // QR-Code einer Station gescannt (…/#c=CODEWORT): direkt prüfen
+  function handleLink() {
+    const code = (location.hash.match(/^#c=(.+)$/) || [])[1];
+    if (!code) return;
+    history.replaceState(null, '', location.pathname);
+    if (S.final || S.path !== 'hoelle' || !S.hints) return;
+    renderHunt();
+    $('answerInput').value = decodeURIComponent(code);
+    tryCode(code);
+  }
+  window.addEventListener('hashchange', handleLink);
   if (S.final) renderFinal();
   else if (S.path === 'himmel') renderHeaven();
-  else if (S.path === 'hoelle' && S.hints) renderHunt();
+  else if (S.path === 'hoelle' && S.hints) { renderHunt(); handleLink(); }
   else if (S.unlocked) show('choice');
   else show('lock');
 })();
