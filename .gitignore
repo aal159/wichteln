@@ -1,4 +1,4 @@
-config.source.json
+config.*.json
 print/
 node_modules/
 .DS_Store

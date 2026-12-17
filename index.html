@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a1410">
-<title>🔒 Streng geheim</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<title>🎁 Wichteln</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <style>
   :root{
     --brass1:#f6d58a; --brass2:#c9962f; --brass3:#7a5614;
@@ -88,78 +88,57 @@
   .shake{animation:shake .45s}
   @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
 
-  /* ---------- Himmel / Hölle ---------- */
-  #choice{padding:0;justify-content:stretch;position:relative}
-  .half{position:relative;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;overflow:hidden;cursor:pointer;transition:filter .2s}
-  .half:active{filter:brightness(1.1)}
-  .half h2{margin:8px 0 6px;font-size:2rem;position:relative;z-index:2}
-  .half p{margin:0 auto;max-width:330px;position:relative;z-index:2;font-size:1rem;line-height:1.4}
-  .half .pick{margin-top:14px;position:relative;z-index:2}
-  .heaven{background:linear-gradient(#8fd0ff 0%,#d6efff 70%,#fff 100%);color:#123a5c}
-  .heaven h2{color:#0e5a96;text-shadow:0 0 18px #fff}
-  .heaven .pick{background:#fff;color:#0e5a96;box-shadow:0 6px 18px rgba(14,90,150,.25)}
-  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;filter:blur(1px);animation:drift linear infinite}
-  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
-  .cloud::before{width:55%;height:160%;left:15%;top:-70%}
-  .cloud::after{width:40%;height:130%;right:12%;top:-45%}
-  @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
-  .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,.35) 0 6deg,transparent 6deg 18deg);animation:spin 60s linear infinite;z-index:0}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .hell{background:linear-gradient(#1a0000 0%,#4a0500 50%,#a51a00 100%);color:#ffe2cf}
-  .hell h2{color:#ff5a1f;text-shadow:0 0 18px #ff3000,0 0 4px #000}
-  .hell .pick{background:linear-gradient(#ff6a1f,#c4210e);color:#fff;box-shadow:0 6px 22px rgba(255,80,0,.45)}
-  .flames{position:absolute;left:0;right:0;bottom:-6px;height:90px;z-index:1;pointer-events:none}
-  .flames svg{width:100%;height:100%}
-  .flame{transform-origin:bottom;animation:flicker 1.2s ease-in-out infinite alternate}
-  @keyframes flicker{0%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.15) skewX(-3deg)}100%{transform:scaleY(.9) skewX(3deg)}}
-  .divider{height:6px;width:100%;background:linear-gradient(90deg,#fff,#ffcf6b,#ff4d00);box-shadow:0 0 18px #ff9b3d;z-index:3}
-  .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:var(--ink);color:var(--brass1);font:700 1rem Georgia,serif;width:52px;height:52px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;border:3px solid var(--brass2);box-shadow:0 0 0 4px rgba(0,0,0,.3)}
-  .icon{position:relative;z-index:2;height:86px}
+  /* ---------- Brav oder nicht brav ---------- */
+  #frage{padding:0;justify-content:stretch;position:relative}
+  .top{width:100%;background:#0b2447;color:#fff;padding:max(16px,env(safe-area-inset-top)) 16px 14px;z-index:3}
+  .top h1{margin:0;font-size:1.45rem}
+  .half{position:relative;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 22px;overflow:hidden;cursor:pointer}
+  .half h2{margin:6px 0 4px;font-size:1.8rem;position:relative;z-index:2}
+  .half p{margin:0 auto;max-width:330px;position:relative;z-index:2;line-height:1.4}
+  .half .pick{margin-top:12px;position:relative;z-index:2}
+  .brav{background:linear-gradient(#123a6b 0%,#4f8fc4 65%,#eaf5ff 66%,#fff 100%);color:#123a5c}
+  .brav h2,.brav p{background:rgba(255,255,255,.88);padding:2px 14px;border-radius:12px}
+  .brav h2{color:#a3161a}
+  .brav .pick{background:#b3161b;color:#fff;box-shadow:0 6px 18px rgba(120,10,10,.35)}
+  .boese{background:linear-gradient(#120000 0%,#3a0400 50%,#8f1500 100%);color:#ffe2cf}
+  .boese h2{color:#ff7a3d;text-shadow:0 0 14px #ff3000}
+  .btn-fire{background:linear-gradient(#e0480f,#b01c0a);color:#fff}
+  .figs{display:flex;align-items:flex-end;justify-content:center;gap:10px;position:relative;z-index:2}
+  .figs svg{height:var(--h,120px);width:auto;overflow:visible}
+  .float{animation:float 3.5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .wackel{animation:wackel 1.6s ease-in-out infinite;transform-origin:bottom}
+  @keyframes wackel{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 
-  /* ---------- Modal ---------- */
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-  .modal.active{display:flex;animation:fadeIn .3s}
-  .modal .box{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px 22px;max-width:360px;text-align:center}
-  .modal h3{margin:0 0 10px;font-family:Georgia,serif;font-size:1.4rem}
-  .modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-  .btn-blue{background:#0e5a96;color:#fff}
-  .btn-ghost{background:transparent;color:inherit;border:2px solid currentColor;opacity:.75}
+  /* ---------- Wahrheitsserum, Geschenk ---------- */
+  #serum,#wirklich,#geschenk{background:linear-gradient(#0b2447 0%,#2f6ea6 75%,#eaf5ff 100%)}
+  #serum h1,#wirklich h1,#geschenk h1{font-size:1.9rem;margin:14px 0}
+  .card{background:rgba(255,255,255,.94);color:#1a1410;border-radius:18px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.25);line-height:1.5;font-size:1.08rem;white-space:pre-wrap}
+  .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btn-gut{background:#1d7a3c;color:#fff}
+  .btn-nein{background:#b3161b;color:#fff}
 
-  /* ---------- Himmel-Ergebnis ---------- */
-  #heavenDone{background:linear-gradient(#8fd0ff,#fff);color:#123a5c}
-  .card{background:rgba(255,255,255,.92);color:#1a1410;border-radius:18px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.25);line-height:1.5;font-size:1.08rem;white-space:pre-wrap}
-
-  /* ---------- Schnitzeljagd ---------- */
-  #hunt{background:radial-gradient(ellipse at 50% 110%,#a51a00 0%,#3a0400 45%,#120000 100%);justify-content:flex-start;padding-top:max(36px,env(safe-area-inset-top))}
-  #hunt h1{color:#ff7a3d;margin:0 0 6px;font-size:1.7rem;text-shadow:0 0 14px #ff3000}
-  .progress{display:flex;gap:8px;justify-content:center;margin:8px 0 22px}
+  /* ---------- Krampus-Quiz ---------- */
+  #krampus{background:radial-gradient(ellipse at 50% 110%,#a51a00 0%,#3a0400 45%,#120000 100%);justify-content:flex-start}
+  #krampus h1{color:#ff7a3d;margin:8px 0 6px;font-size:1.45rem;text-shadow:0 0 14px #ff3000}
+  #krampus > *:not(.embers){position:relative;z-index:1}
+  .progress{display:flex;gap:8px;justify-content:center;margin:14px 0}
   .progress i{width:30px;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
-  .progress i.done{background:#ff7a3d;box-shadow:0 0 8px #ff7a3d}
-  .progress i.now{background:#ffd3a8;animation:pulse 1.2s infinite}
-  @keyframes pulse{50%{opacity:.4}}
-  .scroll{background:linear-gradient(#f5e6c4,#e9d3a1);color:#3a1d05;border-radius:6px;padding:22px 20px;max-width:420px;width:100%;font-family:Georgia,serif;font-size:1.15rem;line-height:1.5;
-    box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 30px rgba(120,60,0,.25);position:relative;white-space:pre-wrap;text-align:left}
-  .scroll .lbl{display:block;font:700 .75rem system-ui;letter-spacing:2px;text-transform:uppercase;color:#a0461a;margin-bottom:8px}
-  .answer{max-width:420px;width:100%;margin-top:22px}
-  .answer p{margin:0 0 10px;opacity:.8;font-size:.92rem}
-  .answer .row{display:flex;gap:8px}
-  .answer input{flex:1;min-width:0;padding:14px 16px;border-radius:12px;border:2px solid #6b1a08;background:#200300;color:#fff;font:600 1.1rem ui-monospace,Menlo,monospace;letter-spacing:2px;text-transform:uppercase}
-  .answer input:focus{outline:none;border-color:#ff7a3d}
-  .btn-fire{background:linear-gradient(#ff6a1f,#c4210e);color:#fff;border-radius:12px;padding:14px 18px}
-  .btn-scan{width:100%;margin-top:12px;background:#2c0600;color:#ffd3a8;border:2px dashed #ff7a3d;border-radius:12px;padding:14px}
-  .embers{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .progress i.done{background:#ff7a3d}
+  .progress i.now{background:#ffd3a8}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;width:100%;margin-top:16px}
+  .answers button{padding:15px 16px;border-radius:12px;background:#2c0600;color:#ffe2cf;border:2px solid #ff7a3d;font-size:1.05rem;font-weight:600}
+  .answers button:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+  .answers button.ok{background:#1d7a3c;border-color:#7dff9f;color:#fff;opacity:1;text-decoration:none}
+  .embers,.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
   .embers b{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px #ff6a00;animation:rise linear infinite}
   @keyframes rise{to{transform:translate(var(--dx),-110vh);opacity:0}}
-  #hunt > *:not(.embers){position:relative;z-index:1}
-
-  /* ---------- Scanner ---------- */
-  #scanner{position:fixed;inset:0;background:#000;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center}
-  #scanner.active{display:flex}
-  #scanner video{width:100%;max-height:75dvh;object-fit:cover}
-  #scanner .frame{position:absolute;left:8%;right:8%;top:40%;height:20%;border:3px solid #ff7a3d;border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
-  #scanner .bar{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:0;right:0;text-align:center}
-  #scanner .info{position:absolute;top:max(24px,env(safe-area-inset-top));left:20px;right:20px;text-align:center;color:#fff}
+  .snow{z-index:1}
+  #serum > *,#wirklich > *,#geschenk > *,#final > *{position:relative;z-index:2}
+  .snow b{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate(var(--dx),110vh)}}
+  #lock.active ~ .snow,#krampus.active ~ .snow{display:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.snow,.embers{display:none}}
 
   /* ---------- Finale ---------- */
   #final{background:radial-gradient(circle at 50% 30%,#ffe9a8 0%,#f6b93b 35%,#7a3a00 100%);color:#2a1300}
@@ -214,100 +193,117 @@
   </div>
 </section>
 
-<!-- 2) Himmel oder Hölle -->
-<section id="choice" class="screen">
-  <div class="half heaven" id="pickHeaven" role="button" tabindex="0">
-    <div class="rays"></div>
-    <div class="cloud" style="width:120px;height:34px;top:18%;animation-duration:38s;animation-delay:-10s"></div>
-    <div class="cloud" style="width:90px;height:26px;top:62%;animation-duration:30s;animation-delay:-22s"></div>
-    <div class="cloud" style="width:150px;height:40px;top:40%;animation-duration:46s;animation-delay:-3s;opacity:.7"></div>
-    <svg class="icon" viewBox="0 0 160 100" aria-hidden="true">
-      <ellipse cx="80" cy="12" rx="22" ry="6" fill="none" stroke="#ffd24a" stroke-width="4"/>
-      <path d="M62 52 C40 30 12 34 4 50 C18 48 22 58 14 66 C30 60 34 72 28 80 C44 72 56 70 64 62Z" fill="#fff" stroke="#9cc8ea" stroke-width="2"/>
-      <path d="M98 52 C120 30 148 34 156 50 C142 48 138 58 146 66 C130 60 126 72 132 80 C116 72 104 70 96 62Z" fill="#fff" stroke="#9cc8ea" stroke-width="2"/>
-      <rect x="74" y="22" width="12" height="16" rx="2" fill="#5b3a12"/>
-      <path d="M72 38 h16 l6 14 v42 a4 4 0 0 1 -4 4 h-20 a4 4 0 0 1 -4 -4 v-42z" fill="#7a4a14"/>
-      <rect x="68" y="58" width="24" height="20" rx="2" fill="#f4e3b5"/>
-      <text x="80" y="71" font-size="7" text-anchor="middle" font-family="Georgia" fill="#7a4a14" font-weight="700">0,0%</text>
-    </svg>
-    <h2>Himmel</h2>
-    <p>Trink <b>jetzt sofort</b> das alkoholfreie Bier – bis zum letzten Tropfen – und du bekommst dein Geschenk ohne Umwege.</p>
-    <button class="btn pick">Der bequeme Weg 😇</button>
+<!-- Figuren -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="f-engerl" viewBox="0 0 120 140">
+    <path d="M48 78C22 46 2 56 4 78c2 18 22 26 44 18zM72 78c26-32 46-22 44 0-2 18-22 26-44 18z" fill="#fff" stroke="#b9d6ee" stroke-width="2"/>
+    <path d="M60 66c-16 0-24 34-30 66h60c-6-32-14-66-30-66z" fill="#fdf6e0" stroke="#e5d3a0" stroke-width="2"/>
+    <path d="M30 124h60l2 10H28z" fill="#ffd24a"/>
+    <path d="M44 88l16 10 16-10" fill="none" stroke="#f3c9a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="44" r="25" fill="#f2c14e"/><circle cx="38" cy="52" r="8" fill="#f2c14e"/><circle cx="82" cy="52" r="8" fill="#f2c14e"/>
+    <circle cx="60" cy="48" r="20" fill="#fbdcc0"/>
+    <path d="M49 47q3-4 6 0M65 47q3-4 6 0M52 56q8 8 16 0" fill="none" stroke="#5b3a12" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="47" cy="54" r="3.5" fill="#f5a08c"/><circle cx="73" cy="54" r="3.5" fill="#f5a08c"/>
+    <ellipse cx="60" cy="12" rx="20" ry="5" fill="none" stroke="#ffd24a" stroke-width="4"/>
+  </symbol>
+  <symbol id="f-santa" viewBox="0 0 120 140">
+    <path d="M60 70c-32 0-44 32-46 64h92c-2-32-14-64-46-64z" fill="#c4161c"/>
+    <path d="M54 92h12v42H54z" fill="#fff"/><path d="M15 112h90v11H14z" fill="#22180f"/><rect x="50" y="109" width="20" height="17" rx="3" fill="none" stroke="#ffd24a" stroke-width="4"/>
+    <circle cx="60" cy="50" r="24" fill="#fbdcc0"/>
+    <path d="M34 48c-4 34 10 52 26 52s30-18 26-52c-6 12-14 12-26 12s-20 0-26-12z" fill="#fff" stroke="#dfe6ec" stroke-width="1.5"/>
+    <path d="M60 60c-6-5-15-3-18 4 8 3 14 2 18-2 4 4 10 5 18 2-3-7-12-9-18-4z" fill="#eef3f7"/>
+    <path d="M54 70q6 5 12 0" stroke="#a3161a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="51" cy="47" r="2.8" fill="#22180f"/><circle cx="69" cy="47" r="2.8" fill="#22180f"/><circle cx="60" cy="55" r="4.5" fill="#ee8f7c"/>
+    <path d="M34 36C38 10 62 0 96 22c4 6 4 12 2 18-6-8-12-10-18-10l6 8z" fill="#c4161c"/>
+    <rect x="30" y="31" width="60" height="12" rx="6" fill="#fff"/><circle cx="98" cy="42" r="8" fill="#fff"/>
+  </symbol>
+  <symbol id="f-krampus" viewBox="0 0 120 140">
+    <path d="M40 34C20 30 12 14 20 0c4 12 14 16 28 22zM80 34c20-4 28-20 20-34-4 12-14 16-28 22z" fill="#d9c7a0" stroke="#6b5230" stroke-width="2"/>
+    <path d="M60 72l-10-4-8 8-10 0-4 12-8 6 2 12-6 8 4 20h80l4-20-6-8 2-12-8-6-4-12-10 0-8-8z" fill="#2b1a12"/>
+    <path d="M60 18l-9 5-11-1-4 11-8 8 3 11-3 11 10 7 5 10 17 4 17-4 5-10 10-7-3-11 3-11-8-8-4-11-11 1z" fill="#3a241a"/>
+    <path d="M60 32c-16 0-22 10-20 24 2 14 12 20 20 20s18-6 20-20c2-14-4-24-20-24z" fill="#8f1d12"/>
+    <path d="M44 42l13 6M76 42l-13 6" stroke="#1a0500" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="51" cy="51" r="4.5" fill="#ffd24a"/><circle cx="69" cy="51" r="4.5" fill="#ffd24a"/><circle cx="52" cy="51" r="1.8"/><circle cx="68" cy="51" r="1.8"/>
+    <path d="M46 62q14 8 28 0-2 12-14 12t-14-12z" fill="#1a0500"/>
+    <path d="M49 63l3 6 3-4zM71 63l-3 6-3-4z" fill="#fff"/>
+    <path d="M55 70h10v20q-5 8-10 0z" fill="#e8364a"/><path d="M60 72v16" stroke="#a51226" stroke-width="1.5"/>
+    <path d="M26 100q34 24 68 0" fill="none" stroke="#a9b0b8" stroke-width="5" stroke-dasharray="7 4"/>
+    <path d="M104 118l6-60M104 118l0-64M104 118l12-56M104 118l-6-58" stroke="#a8713a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M102 100l6 1" stroke="#c4161c" stroke-width="6"/><circle cx="103" cy="114" r="8" fill="#2b1a12"/>
+  </symbol>
+  <symbol id="f-bier" viewBox="0 0 70 140">
+    <rect x="26" y="4" width="18" height="10" rx="2" fill="#ffd24a"/>
+    <path d="M27 14h16v26c0 10 14 14 14 30v58a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8V70c0-16 14-20 14-30z" fill="#1d7a3c"/>
+    <rect x="13" y="76" width="44" height="38" fill="#fdf6e0"/>
+    <text x="35" y="91" font-size="8" text-anchor="middle" font-family="Georgia,serif" font-weight="700" fill="#a3161a">Wahrheits-</text>
+    <text x="35" y="101" font-size="8" text-anchor="middle" font-family="Georgia,serif" font-weight="700" fill="#a3161a">serum</text>
+    <text x="35" y="111" font-size="7" text-anchor="middle" font-family="Georgia,serif" fill="#5b3a12">0,0 %</text>
+  </symbol>
+</defs></svg>
+
+<!-- 2) Brav oder nicht brav -->
+<section id="frage" class="screen">
+  <div class="top"><h1 class="serif">Warst du dieses Jahr brav?</h1></div>
+  <div class="half brav" id="pickBrav">
+    <div class="figs"><svg class="float" viewBox="0 0 120 140" aria-hidden="true"><use href="#f-engerl"/></svg><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#f-santa"/></svg></div>
+    <h2>Brav</h2>
+    <p>Natürlich. Das ganze Jahr. Ehrenwort.</p>
+    <button class="btn pick" type="button">Ich war brav 😇</button>
   </div>
-  <div class="divider"></div>
-  <div class="vs">oder</div>
-  <div class="half hell" id="pickHell" role="button" tabindex="0">
-    <svg class="icon" viewBox="0 0 160 100" aria-hidden="true">
-      <path d="M50 44 C40 20 46 8 58 2 C54 16 58 28 66 36Z" fill="#e01b00"/>
-      <path d="M110 44 C120 20 114 8 102 2 C106 16 102 28 94 36Z" fill="#e01b00"/>
-      <circle cx="80" cy="62" r="34" fill="#c4210e"/>
-      <path d="M62 56 l12 5 M98 56 l-12 5" stroke="#1a0000" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="68" cy="64" r="3.5" fill="#ffd24a"/><circle cx="92" cy="64" r="3.5" fill="#ffd24a"/>
-      <path d="M64 78 Q80 90 96 78" stroke="#1a0000" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M72 80 l3 5 l3 -4 M84 81 l3 4 l3 -5" fill="#fff"/>
-      <path d="M140 96 V30 M130 30 Q130 42 140 42 Q150 42 150 30 M140 30 V22" stroke="#ffb347" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </svg>
-    <h2>Hölle</h2>
-    <p>Lass das Bier stehen. Dich erwartet eine <b>Schnitzeljagd</b> quer durch die Firma. Schweiß. Tränen. QR-Codes.</p>
-    <button class="btn pick">Der steinige Weg 😈</button>
-    <div class="flames"><svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="#ff3d00"><path class="flame" d="M0 90 Q20 30 40 90Z"/><path class="flame" style="animation-delay:-.4s" d="M30 90 Q60 10 90 90Z"/><path class="flame" style="animation-delay:-.8s" d="M80 90 Q100 40 120 90Z"/><path class="flame" style="animation-delay:-.2s" d="M110 90 Q145 5 180 90Z"/><path class="flame" style="animation-delay:-.6s" d="M170 90 Q190 35 210 90Z"/><path class="flame" style="animation-delay:-1s" d="M200 90 Q235 0 270 90Z"/><path class="flame" style="animation-delay:-.3s" d="M260 90 Q280 40 300 90Z"/><path class="flame" style="animation-delay:-.7s" d="M290 90 Q325 12 360 90Z"/><path class="flame" style="animation-delay:-.5s" d="M350 90 Q375 35 400 90Z"/></g>
-      <g fill="#ffb300" opacity=".9"><path class="flame" style="animation-delay:-.3s" d="M20 90 Q35 50 50 90Z"/><path class="flame" style="animation-delay:-.9s" d="M120 90 Q140 40 160 90Z"/><path class="flame" style="animation-delay:-.1s" d="M220 90 Q240 35 260 90Z"/><path class="flame" style="animation-delay:-.6s" d="M310 90 Q330 45 350 90Z"/></g>
-    </svg></div>
+  <div class="half boese" id="pickBoese">
+    <div class="figs"><svg class="wackel" style="--h:90px" viewBox="0 0 120 140" aria-hidden="true"><use href="#f-krampus"/></svg><svg class="wackel" style="animation-delay:-.5s" viewBox="0 0 120 140" aria-hidden="true"><use href="#f-krampus"/></svg><svg class="wackel" style="--h:90px;animation-delay:-1s" viewBox="0 0 120 140" aria-hidden="true"><use href="#f-krampus"/></svg></div>
+    <h2>Nicht brav</h2>
+    <p>Wenigstens bist du ehrlich. Der Krampus wartet schon.</p>
+    <button class="btn btn-fire pick" type="button">Ich war nicht brav 😈</button>
   </div>
 </section>
 
-<!-- Himmel-Bestätigung -->
-<div class="modal" id="heavenModal">
-  <div class="box">
-    <h3>Wirklich? 😇</h3>
-    <p>Du schwörst feierlich, das <b>alkoholfreie</b> Bier <b>jetzt</b> komplett auszutrinken – vor Zeugen und ohne Gesicht zu verziehen?</p>
-    <div class="row">
-      <button class="btn btn-blue" id="heavenYes">Ja, ich trinke 🍺</button>
-      <button class="btn btn-ghost" id="heavenNo">Lieber nicht …</button>
-    </div>
-  </div>
-</div>
+<!-- 3) Wahrheitsserum -->
+<section id="serum" class="screen">
+  <div class="figs"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#f-santa"/></svg><svg class="float" viewBox="0 0 70 140" aria-hidden="true"><use href="#f-bier"/></svg></div>
+  <h1 class="serif">Das kann jeder sagen!</h1>
+  <div class="card">Zum Beweis musst du das <b>Wahrheitsserum</b> trinken: das alkoholfreie Bier. Jetzt gleich und bis zum letzten Tropfen.
 
-<!-- 3a) Himmel-Ergebnis -->
-<section id="heavenDone" class="screen">
-  <h1 class="serif" style="font-size:2rem;margin:0 0 6px">Halleluja! 😇</h1>
-  <p style="margin:0 0 20px;opacity:.75">Die Engel singen. Dein Gaumen weint.</p>
-  <div class="card" id="heavenText"></div>
-  <p class="small">Prost & frohe Weihnachten 🎄</p>
+Trinkst du es?</div>
+  <div class="row"><button class="btn btn-gut" id="serumJa" type="button">Ja, ich trinke 🍺</button><button class="btn btn-nein" id="serumNein" type="button">Nein, niemals</button></div>
 </section>
 
-<!-- 3b) Schnitzeljagd -->
-<section id="hunt" class="screen">
+<!-- 4) Wirklich brav? -->
+<section id="wirklich" class="screen">
+  <div class="figs"><svg class="float" style="--h:150px" viewBox="0 0 120 140" aria-hidden="true"><use href="#f-engerl"/></svg></div>
+  <h1 class="serif">Das Serum wirkt …</h1>
+  <div class="card">Jetzt kannst du nicht mehr lügen. Also noch einmal, ganz ehrlich:
+
+<b>Warst du dieses Jahr wirklich brav?</b></div>
+  <div class="row"><button class="btn btn-gut" id="wirklichJa" type="button">Ja, wirklich 😇</button><button class="btn btn-nein" id="wirklichNein" type="button">Nein … 😬</button></div>
+</section>
+
+<!-- 5a) Geschenk für Brave -->
+<section id="geschenk" class="screen">
+  <div class="figs"><svg class="float" viewBox="0 0 120 140" aria-hidden="true"><use href="#f-engerl"/></svg><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#f-santa"/></svg></div>
+  <h1 class="serif">Frohe Weihnachten!</h1>
+  <div class="card" id="geschenkText"></div>
+</section>
+
+<!-- 5b) Krampus-Quiz -->
+<section id="krampus" class="screen">
   <div class="embers" id="embers"></div>
-  <h1 class="serif">Willkommen in der Hölle 😈</h1>
-  <div class="progress" id="progress"></div>
-  <div class="scroll"><span class="lbl" id="hintLbl">Hinweis 1</span><span id="hintText"></span></div>
-  <form class="answer" id="answerForm" autocomplete="off">
-    <p>Dort klebt ein QR-Code. Scanne ihn mit der Handykamera oder hier – oder tipp das Codewort ab.</p>
-    <div class="row">
-      <input id="answerInput" placeholder="Codewort" autocapitalize="characters" spellcheck="false">
-      <button class="btn-fire" type="submit">➜</button>
-    </div>
-    <button class="btn-scan" type="button" id="scanBtn">📷 QR-Code scannen</button>
-    <div class="msg" id="huntMsg"></div>
-  </form>
+  <div class="figs"><svg style="--h:96px" viewBox="0 0 120 140" aria-hidden="true"><use href="#f-santa"/></svg><svg class="wackel" style="--h:72px" viewBox="0 0 120 140" aria-hidden="true"><use href="#f-krampus"/></svg></div>
+  <h1 class="serif">Der Weihnachtsmann fragt</h1>
+  <p id="grund" style="margin:0;max-width:380px"></p>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="card" id="quizFrage"></div>
+  <div class="answers" id="antworten"></div>
+  <div class="msg" id="quizMsg" role="status"></div>
 </section>
 
-<!-- Scanner -->
-<div id="scanner">
-  <div class="info">Halte den QR-Code in den Rahmen</div>
-  <video id="video" playsinline muted></video>
-  <div class="frame"></div>
-  <div class="bar"><button class="btn btn-ghost" style="color:#fff" id="scanClose">Abbrechen</button></div>
-</div>
-
-<!-- 4) Finale -->
+<!-- 6) Krampus besiegt -->
 <section id="final" class="screen">
-  <h1 class="serif">Du hast es geschafft! 🏆</h1>
+  <h1 class="serif">Krampus besiegt!</h1>
   <div class="card" id="finalText"></div>
   <p class="small">Frohe Weihnachten von deinem Wichtel 🎁</p>
 </section>
+<div class="snow" id="snow"></div>
 <canvas id="confetti"></canvas>
 <button id="restartBtn" type="button">↺ Neu starten</button>
 
@@ -316,8 +312,8 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const H = window.HUNT;
-  const KEY = 'wichtel-hunt-v1';
+  const H = window.WICHTEL;
+  const KEY = 'wichtel-brav-v1';
 
   // ---------- Zustand ----------
   if (new URLSearchParams(location.search).has('reset')) {
@@ -330,7 +326,7 @@
 
   function show(id) {
     document.querySelectorAll('.screen').forEach((el) => el.classList.toggle('active', el.id === id));
-    $('restartBtn').classList.toggle('show', id !== 'lock');
+    $('restartBtn').classList.toggle('show', !['lock', 'frage', 'krampus'].includes(id));
     window.scrollTo(0, 0);
   }
 
@@ -385,9 +381,8 @@
     pinEls.forEach((el, i) => { el.textContent = pin[i]; el.classList.remove('on'); });
     setMsg('✔ ZUGRIFF GEWÄHRT', 'ok');
     if (navigator.vibrate) navigator.vibrate(150);
-    S.unlocked = true; S.himmel = res.himmel; S.hints = [res.hint]; S.step = 0;
-    save();
-    setTimeout(() => show('choice'), 1400);
+    S = { data: res, q: 0 };
+    setTimeout(() => go('frage'), 1400);
   }
   $('keypad').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -407,115 +402,68 @@
     setTimeout(() => d.classList.remove('scanning'), 600);
   }));
 
-  // ---------- 2) Himmel oder Hölle ----------
-  $('pickHeaven').onclick = () => $('heavenModal').classList.add('active');
-  $('heavenNo').onclick = () => $('heavenModal').classList.remove('active');
-  $('heavenYes').onclick = () => {
-    $('heavenModal').classList.remove('active');
-    S.path = 'himmel'; save(); renderHeaven();
-  };
-  $('pickHell').onclick = () => { S.path = 'hoelle'; save(); renderHunt(); };
-
-  function renderHeaven() { $('heavenText').textContent = S.himmel; show('heavenDone'); confetti(['#ffffff', '#ffd24a', '#8fd0ff']); }
-
-  // ---------- 3) Schnitzeljagd ----------
-  function renderHunt() {
-    const p = $('progress'); p.innerHTML = '';
-    for (let i = 0; i < H.total; i++) {
-      const b = document.createElement('i');
-      if (i < S.step) b.className = 'done'; else if (i === S.step) b.className = 'now';
-      p.appendChild(b);
-    }
-    $('hintLbl').textContent = `Hinweis ${S.step + 1} von ${H.total}`;
-    $('hintText').textContent = S.hints[S.step];
-    $('answerInput').value = '';
-    $('huntMsg').textContent = '';
-    show('hunt');
+  // ---------- 2) Ablauf ----------
+  function go(id) { S.screen = id; save(); render(); }
+  function render() {
+    if (S.screen === 'krampus') renderQuiz();
+    $('geschenkText').textContent = S.data.geschenkBrav;
+    $('finalText').textContent = S.data.geschenkKrampus;
+    show(S.screen);
+    if (S.screen === 'geschenk') confetti(['#ffffff', '#ffd24a', '#8fd0ff']);
+    if (S.screen === 'final') confetti();
   }
+  function zumKrampus(grund) { S.grund = grund; go('krampus'); }
+  $('pickBrav').onclick = () => go('serum');
+  $('pickBoese').onclick = () => zumKrampus('Nicht brav gewesen, aber wenigstens ehrlich. Der Krampus ist schon da! Beantworte meine Fragen, sonst darf er die Rute auspacken.');
+  $('serumJa').onclick = () => go('wirklich');
+  $('serumNein').onclick = () => zumKrampus('Das Wahrheitsserum verweigert? Wer nichts trinkt, hat was zu verbergen. Der Krampus ist schon da! Beantworte meine Fragen, sonst gehörst du ihm.');
+  $('wirklichJa').onclick = () => go('geschenk');
+  $('wirklichNein').onclick = () => zumKrampus('Das Serum hat gewirkt: Du warst also doch nicht brav! Der Krampus ist schon da. Beantworte meine Fragen, sonst gehörst du ihm.');
 
-  const wrongHunt = ['Falsch! Der Teufel lacht. 😈', 'Nope. Weiter schwitzen.', 'Das war nix. Richtiger QR-Code?'];
-  let huntBusy = false;
-  // QR-Codes enthalten einen Link …/#c=CODEWORT – daraus das Codewort holen
-  function extractCode(raw) {
-    const m = String(raw).match(/[#?&]c=([^&#\s]+)/);
-    return m ? decodeURIComponent(m[1]) : raw;
+  // ---------- 3) Krampus-Quiz ----------
+  const falsch = ['Falsch! Die Rute zuckt schon.', 'Nein! Der Krampus rasselt mit der Kette.', 'Daneben! Probier es noch einmal.'];
+  function renderQuiz() {
+    const { frage, antworten } = S.data.quiz[S.q];
+    $('grund').textContent = S.q ? '' : S.grund;
+    $('progress').innerHTML = S.data.quiz.map((_, i) => `<i class="${i < S.q ? 'done' : i === S.q ? 'now' : ''}"></i>`).join('');
+    $('quizFrage').textContent = `Frage ${S.q + 1} von ${S.data.quiz.length}\n\n${frage}`;
+    $('quizMsg').textContent = '';
+    // Antwort 0 ist immer die richtige, angezeigt wird gemischt
+    const order = antworten.map((_, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]);
+    $('antworten').replaceChildren(...order.map(([, i]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = antworten[i];
+      b.onclick = () => antwort(b, i === 0);
+      return b;
+    }));
   }
-  async function tryCode(raw) {
-    raw = extractCode(raw);
-    if (huntBusy || !normalize(raw)) return;
-    huntBusy = true;
-    $('huntMsg').className = 'msg';
-    $('huntMsg').textContent = 'Prüfe …';
-    const res = await decrypt(raw, H.stages[S.step]);
-    huntBusy = false;
-    if (!res) {
-      $('huntMsg').className = 'msg err';
-      $('huntMsg').textContent = wrongHunt[Math.floor(Math.random() * wrongHunt.length)];
-      shake($('answerForm'));
+  function antwort(b, richtig) {
+    $('quizMsg').className = richtig ? 'msg' : 'msg err';
+    if (!richtig) {
+      b.disabled = true;
+      $('quizMsg').textContent = falsch[Math.floor(Math.random() * falsch.length)];
+      shake($('antworten'));
       if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
       return;
     }
-    if (navigator.vibrate) navigator.vibrate(120);
-    S.step++;
-    if (res.final !== undefined) { S.final = res.final; save(); renderFinal(); }
-    else { S.hints[S.step] = res.hint; save(); renderHunt(); }
-  }
-  $('answerForm').onsubmit = (e) => { e.preventDefault(); tryCode($('answerInput').value); };
-
-  // Glut-Partikel
-  for (let i = 0; i < 26; i++) {
-    const b = document.createElement('b');
-    b.style.left = Math.random() * 100 + '%';
-    b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
-    b.style.animationDuration = 5 + Math.random() * 7 + 's';
-    b.style.animationDelay = -Math.random() * 10 + 's';
-    $('embers').appendChild(b);
+    b.classList.add('ok');
+    document.querySelectorAll('#antworten button').forEach((x) => { x.disabled = true; });
+    $('quizMsg').textContent = 'Richtig!';
+    setTimeout(() => { if (S.q + 1 < S.data.quiz.length) { S.q++; go('krampus'); } else go('final'); }, 900);
   }
 
-  // ---------- QR-Scanner (ZXing, lädt erst bei Bedarf) ----------
-  let reader = null;
-  function loadZXing() {
-    if (window.ZXing) return Promise.resolve();
-    return new Promise((ok, fail) => {
-      const s = document.createElement('script');
-      s.src = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
-      s.onload = ok; s.onerror = fail;
-      document.head.appendChild(s);
-    });
-  }
-  async function startScan() {
-    try {
-      $('scanBtn').textContent = '⏳ Kamera wird gestartet …';
-      await loadZXing();
-      const hints = new Map();
-      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.QR_CODE, ZXing.BarcodeFormat.CODE_128]);
-      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-      reader = new ZXing.BrowserMultiFormatReader(hints, 250);
-      $('scanner').classList.add('active');
-      await reader.decodeFromConstraints({ video: { facingMode: 'environment' } }, $('video'), (result) => {
-        if (!result) return;
-        const text = result.getText();
-        stopScan();
-        $('answerInput').value = extractCode(text);
-        tryCode(text);
-      });
-    } catch (err) {
-      stopScan();
-      $('huntMsg').className = 'msg err';
-      $('huntMsg').textContent = 'Kamera geht nicht 😕 – scanne mit der normalen Handykamera oder tipp das Codewort unter dem QR-Code ab.';
-    } finally {
-      $('scanBtn').textContent = '📷 QR-Code scannen';
+  // Glut und Schnee
+  function partikel(id, n) {
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement('b');
+      b.style.left = Math.random() * 100 + '%';
+      b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      b.style.animationDuration = 6 + Math.random() * 8 + 's';
+      b.style.animationDelay = -Math.random() * 14 + 's';
+      $(id).appendChild(b);
     }
   }
-  function stopScan() {
-    $('scanner').classList.remove('active');
-    if (reader) { try { reader.reset(); } catch {} reader = null; }
-  }
-  $('scanBtn').onclick = startScan;
-  $('scanClose').onclick = stopScan;
-
-  // ---------- 4) Finale ----------
-  function renderFinal() { $('finalText').textContent = S.final; show('final'); confetti(); }
+  partikel('embers', 26); partikel('snow', 30);
 
   function confetti(colors = ['#ff5a1f', '#ffd24a', '#4aa3df', '#ffffff', '#c4210e', '#6bd66b']) {
     const c = $('confetti'), x = c.getContext('2d');
@@ -547,22 +495,7 @@
 
   // ---------- Start: Fortschritt wiederherstellen ----------
   if (!H) { document.body.innerHTML = '<p style="padding:40px">data.js fehlt – bitte <code>node build.mjs</code> ausführen.</p>'; return; }
-  // QR-Code einer Station gescannt (…/#c=CODEWORT): direkt prüfen
-  function handleLink() {
-    const code = (location.hash.match(/^#c=(.+)$/) || [])[1];
-    if (!code) return;
-    history.replaceState(null, '', location.pathname);
-    if (S.final || S.path !== 'hoelle' || !S.hints) return;
-    renderHunt();
-    $('answerInput').value = decodeURIComponent(code);
-    tryCode(code);
-  }
-  window.addEventListener('hashchange', handleLink);
-  if (S.final) renderFinal();
-  else if (S.path === 'himmel') renderHeaven();
-  else if (S.path === 'hoelle' && S.hints) { renderHunt(); handleLink(); }
-  else if (S.unlocked) show('choice');
-  else show('lock');
+  if (S.data) render(); else show('lock');
 })();
 </script>
 </body>
